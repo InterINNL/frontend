@@ -87,10 +87,14 @@ export class AnalyticsService {
     if (!this.booted) {
       this.boot();
     }
-    if (this.lastPath === url) {
+    // Dedupe on the real browser path, not the router URL: under a <base href>
+    // such as /aquachain/, the initial-load call sees "/aquachain/" while the
+    // first NavigationEnd reports "/", which would send the same page_view twice.
+    const pagePath = view.location.pathname + view.location.search;
+    if (this.lastPath === pagePath) {
       return;
     }
-    this.lastPath = url;
+    this.lastPath = pagePath;
     // Let the SEO service update document.title first.
     view.setTimeout(() => this.sendPageView(), 0);
   }
