@@ -1,3 +1,4 @@
+import { ConsentBanner } from '@site-seo';
 import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
@@ -9,7 +10,7 @@ import { SiteFooter } from './components/site-footer/site-footer';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
-  imports: [RouterModule, FontAwesomeModule, SiteHeader, SiteFooter],
+  imports: [ConsentBanner, RouterModule, FontAwesomeModule, SiteHeader, SiteFooter],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
